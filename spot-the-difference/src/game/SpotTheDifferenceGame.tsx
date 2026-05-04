@@ -202,11 +202,13 @@ const SpotTheDifferenceGame: React.FC<SpotTheDifferenceGameProps> = ({ gameId, o
         const rect = imageRef.current.getBoundingClientRect();
         const scaleX = rect.width / 1280;
         const scaleY = rect.height / 720;
+        const radiusScale = Math.min(scaleX, scaleY);
         return (
             <div className="overlay">
                 {answerAreas.map((area, index) => {
                     const show = foundAreas.includes(index) || index === temporaryHintIndex;
                     if (!show) return null;
+                    const diameter = area.radius * 2 * radiusScale;
                     return (
                         <div
                             key={index}
@@ -214,8 +216,8 @@ const SpotTheDifferenceGame: React.FC<SpotTheDifferenceGameProps> = ({ gameId, o
                             style={{
                                 left: `${area.x * scaleX}px`,
                                 top: `${area.y * scaleY}px`,
-                                width: `${area.radius * 2 * scaleX}px`,
-                                height: `${area.radius * 2 * scaleY}px`,
+                                width: `${diameter}px`,
+                                height: `${diameter}px`,
                                 transform: "translate(-50%, -50%)",
                             }}
                         />
